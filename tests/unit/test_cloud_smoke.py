@@ -10,7 +10,8 @@ import pytest
 def newest_token(monkeypatch: pytest.MonkeyPatch) -> Callable[[str], str]:
     # the script reads CLOUD_PROJECT at import time; no cloud call is made here
     monkeypatch.setenv("CLOUD_PROJECT", "test-project")
-    pick: Callable[[str], str] = importlib.import_module("scripts.cloud_smoke").newest_approver_token
+    script = importlib.import_module("scripts.cloud_smoke")
+    pick: Callable[[str], str] = script.newest_approver_token
     return pick
 
 
