@@ -22,6 +22,13 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    # Blocked upstream: typescript-eslint needs typescript <6.1, and the plugins bundled by
+    # eslint-config-next need eslint <=9. Remove once they support these majors.
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
   - package-ecosystem: terraform
     directory: /infra/terraform/envs/dev
     schedule:
