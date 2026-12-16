@@ -18,7 +18,7 @@ import numpy as np
 from praxis.simulator.runner import run_simulation
 from tests.simulator.sim_helpers import scenario
 
-GOLDEN_NUMPY = "2.5.3"
+GOLDEN_NUMPY = "2.5.5"
 GOLDEN_STREAM_SHA256 = "1d6b7dfbc66c8fb09e9c3c17c37eb92096d08d60f4bc4f29e4aa2865260a8015"
 
 

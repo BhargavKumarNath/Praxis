@@ -116,9 +116,8 @@ class StreamValidator:
                 self._tier[cid] = p["to_tier"]
             elif etype == "churn.observed":
                 self._customer[cid] = CUSTOMER_TRANSITIONS.apply(_need(state), etype)
-            elif etype in CUSTOMER_STATES_ALLOWING:
-                if state not in CUSTOMER_STATES_ALLOWING[etype]:
-                    raise InvalidTransition(state, etype)
+            elif etype in CUSTOMER_STATES_ALLOWING and state not in CUSTOMER_STATES_ALLOWING[etype]:
+                raise InvalidTransition(state, etype)
         except InvalidTransition as exc:
             raise StreamViolation(f"{exc} (customer {cid})") from exc
 
