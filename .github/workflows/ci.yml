@@ -44,7 +44,7 @@ jobs:
     services:
       # Throwaway Postgres (trust auth, reachable only inside the runner).
       postgres:
-        image: postgres:17-alpine
+        image: mirror.gcr.io/library/postgres:17-alpine
         env:
           POSTGRES_USER: praxis
           POSTGRES_HOST_AUTH_METHOD: trust
@@ -70,7 +70,7 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:17-alpine
+        image: mirror.gcr.io/library/postgres:17-alpine
         env:
           POSTGRES_USER: praxis
           POSTGRES_HOST_AUTH_METHOD: trust
@@ -133,7 +133,7 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:17-alpine
+        image: mirror.gcr.io/library/postgres:17-alpine
         env:
           POSTGRES_USER: praxis
           POSTGRES_HOST_AUTH_METHOD: trust

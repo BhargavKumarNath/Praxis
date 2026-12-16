@@ -28,10 +28,10 @@ PUBSUB_IMAGE ?= gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
 PUBSUB_EMULATOR = 127.0.0.1:$(PUBSUB_PORT)
 
 # Pinned tool versions (bump deliberately; Dependabot does not see these).
-ACTIONLINT_IMAGE ?= rhysd/actionlint:1.7.12
+ACTIONLINT_IMAGE ?= mirror.gcr.io/rhysd/actionlint:1.7.12
 ZIZMOR_VERSION ?= 1.30.1
 GITLEAKS_IMAGE ?= ghcr.io/gitleaks/gitleaks:v8.30.1
-TRIVY_IMAGE ?= aquasec/trivy:0.75.0
+TRIVY_IMAGE ?= mirror.gcr.io/aquasec/trivy:0.75.0
 STRIPE_CLI_IMAGE ?= stripe/stripe-cli:v1.53.0
 
 pg-up:
