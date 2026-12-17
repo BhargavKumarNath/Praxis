@@ -257,10 +257,11 @@ def console(url: str, token: str) -> None:
 
 
 def newest_approver_token(raw: str) -> str:
-    """The first entry's token from ``name=token@YYYY-MM-DD,...`` (ADR 0021 amendment 1).
-    ``console_token.py rotate`` writes the new token first and the old one after it."""
-    _, _, rest = raw.split(",", 1)[0].strip().partition("=")
-    return rest.rpartition("@")[0] if "@" in rest else rest
+    """The token expiring last from ``name=token@YYYY-MM-DD,...`` (ADR 0021 amendment 1).
+    ``console_token.py rotate`` appends the new token, so an expired one can come first."""
+    entries = [item.strip().partition("=")[2] for item in raw.split(",") if item.strip()]
+    newest = max(entries, key=lambda e: e.rpartition("@")[2] if "@" in e else "")
+    return newest.rpartition("@")[0] if "@" in newest else newest
 
 
 def registry_champion(console_url: str, token: str) -> str | None:
